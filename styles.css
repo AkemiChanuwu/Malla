@@ -1,0 +1,118 @@
+:root {
+    --bg-color: #0d0d0d;
+    --card-bg: #1a1a1a;
+    --text-color: #ffffff;
+    --primary-red: #e60000;
+    --locked-gray: #444;
+    --border-color: #333;
+}
+
+body.light-mode {
+    --bg-color: #f4f4f4;
+    --card-bg: #ffffff;
+    --text-color: #1a1a1a;
+    --locked-gray: #ccc;
+    --border-color: #ddd;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.controls {
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 10px 20px;
+    cursor: pointer;
+    background: var(--primary-red);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.progress-container {
+    width: 80%;
+    background: var(--locked-gray);
+    height: 25px;
+    border-radius: 15px;
+    margin: 10px auto;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--primary-red);
+    width: 0%;
+    transition: width 0.5s ease;
+    text-align: center;
+    line-height: 25px;
+    font-size: 14px;
+}
+
+#malla-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.semestre-group {
+    display: contents; 
+}
+
+.materia-card {
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: not-allowed;
+    opacity: 0.5;
+    transition: transform 0.2s, background 0.3s;
+    position: relative;
+}
+
+.materia-card.available {
+    cursor: pointer;
+    opacity: 1;
+    border-color: var(--primary-red);
+}
+
+.materia-card.passed {
+    background: var(--primary-red);
+    color: white;
+    opacity: 1;
+}
+
+.materia-card h3 {
+    font-size: 0.9rem;
+    margin: 5px 0;
+}
+
+.materia-card p {
+    font-size: 0.7rem;
+    margin: 0;
+}
+
+.semestre-label {
+    grid-column: 1 / -1;
+    background: var(--primary-red);
+    padding: 5px;
+    margin-top: 20px;
+    font-weight: bold;
+}
